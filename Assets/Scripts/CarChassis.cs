@@ -7,6 +7,10 @@ namespace Racing
     {
         [SerializeField]
         private WheelAxle[] wheelAxles;
+
+        [SerializeField]
+        private float wheelBaseLength;
+
         public float MotorTorque;
         public float BreakTorque;
         public float SteerAngle;
@@ -23,7 +27,7 @@ namespace Racing
                 wheelAxles[i].Update();
 
                 wheelAxles[i].ApplyMotorTorque(MotorTorque);
-                wheelAxles[i].ApplySteerAngle(SteerAngle);
+                wheelAxles[i].ApplySteerAngle(SteerAngle, wheelBaseLength);
                 wheelAxles[i].ApplyBreakTorque(BreakTorque);
             }
         }
