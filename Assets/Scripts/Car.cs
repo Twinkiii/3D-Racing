@@ -1,36 +1,35 @@
 using UnityEngine;
 
-public class Car : MonoBehaviour
+namespace Racing
 {
-    [SerializeField]
-    private WheelCollider[] wheelColliders;
-
-    [SerializeField]
-    private Transform[] wheelMeshes;
-
-    [SerializeField]
-    private float motorTorque;
-
-    [SerializeField]
-    private float breakTorque;
-
-    [SerializeField]
-    private float steerAngle;
-
-    void Update()
+    [RequireComponent(typeof(CarChassis))]
+    public class Car : MonoBehaviour
     {
-        for (int i = 0; i < wheelColliders.Length; i++)
-        {
-            wheelColliders[i].motorTorque = Input.GetAxis("Vertical") * motorTorque;
-            wheelColliders[i].brakeTorque = Input.GetAxis("Jump") * breakTorque;
-            Vector3 position;
-            Quaternion rotation;
-            wheelColliders[i].GetWorldPose(out position, out rotation);
+        [SerializeField]
+        private float maxMotorTorque;
 
-            wheelMeshes[i].position = position;
-            wheelMeshes[i].rotation = rotation;
+        [SerializeField]
+        private float maxSteerAngle;
+
+        [SerializeField]
+        private float maxBrakeTorque;
+
+        private CarChassis chassis;
+        public float ThrottleControl;
+        public float SteerControl;
+        public float BrakeControl;
+        public float HandBrakeControl;
+
+        private void Start()
+        {
+            chassis = GetComponent<CarChassis>();
         }
-        wheelColliders[0].steerAngle = Input.GetAxis("Horizontal") * steerAngle;
-        wheelColliders[1].steerAngle = Input.GetAxis("Horizontal") * steerAngle;
+
+        void Update()
+        {
+            chassis.MotorTorque = maxMotorTorque * ThrottleControl;
+            chassis.SteerAngle = maxSteerAngle * SteerControl;
+            chassis.BreakTorque = maxBrakeTorque * BrakeControl;
+        }
     }
 }
